@@ -1,0 +1,11 @@
+Warehouse 0 0
+C17 9 2
+North -3 8
+A04 7 -6
+Shop 2 9
+DepotRoad -6 -3
+P06 10 4
+P07 -5 3
+P08 3 -7
+P09 6 8
+P10 -8 -2
