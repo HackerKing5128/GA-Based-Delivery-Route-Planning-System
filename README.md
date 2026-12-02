@@ -49,7 +49,7 @@ Open [the local demo](http://127.0.0.1:8181/) on the same computer. Keep the ser
 
 For the presentation, choose **first-ten.txt**, keep seed **42**, and click **Run optimization**. Expand **Visiting order** under either plot to see the complete route. On larger datasets the plots omit individual labels to keep line crossings visible. The chart shows the best distance seen through each generation.
 
-After a run, click **Copy terminal command**. Paste it into PowerShell in the repository root with the JDK bin path set as shown below. The command uses the file, seed and six GA settings from the displayed result, including when you have pending slider changes.
+After a run, click **Copy terminal command**. Paste it into PowerShell in the repository root with Java 17 or newer on PATH. The command uses the file, seed and six GA settings from the displayed result, including when you have pending slider changes.
 
 In a second PowerShell window at the repository root, compare the terminal result or run the automated comparison across all files.
 

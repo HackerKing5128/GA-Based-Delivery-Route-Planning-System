@@ -160,7 +160,7 @@ function terminalCommand(run) {
   const file = run.file.replace(/['\u2018-\u201b]/g, ch => "'" + ch);
   const args = [run.seed, run.population, run.generations, run.crossover,
     run.mutation, run.tournament, run.elites];
-  return '& "$jdk\\java" -cp out planner.app.Main ' + "'examples/" + file + "' " + args.join(" ");
+  return 'java -cp out planner.app.Main ' + "'examples/" + file + "' " + args.join(" ");
 }
 
 el("copyCommand").addEventListener("click", async () => {
