@@ -15,6 +15,7 @@ The original input order gives the team a simple baseline. Both routes use the s
 | Stage | Expected outcome | Status |
 | --- | --- | --- |
 | Single-vehicle engine | Visit each delivery once and return to the warehouse. Minimize 2D Euclidean distance and report the route, improvement, execution time, validity, and convergence. | Implemented and tested |
+| First presentation demo | Run the same Java optimizer from the terminal and a local browser. Compare both routes, adjust GA settings, and inspect convergence. | Working and tested across five datasets ranging from 8 to 50 deliveries |
 | Vehicle assignment and capacity | Use package weights and vehicle capacities to assign deliveries, check whether each vehicle can carry its load, and evaluate the resulting routes. | Broader target in the synopsis, with detailed scope to confirm |
 | Application interface | Let users configure delivery inputs and GA settings, inspect routes, and visualize how cost and fitness change over generations. | Planned. Spring Boot is a candidate for integration. Interface and storage choices remain open. |
 | Evaluation | Compare the GA with the baseline on predefined scenarios and repeat runs with different seeds. Report route cost, time, variation across runs, and capacity feasibility when vehicle assignment is available. | Initial single-vehicle experiments are available. Broader evaluation is planned. |
