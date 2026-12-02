@@ -118,6 +118,8 @@ function redraw() {
 }
 
 function display(r) {
+  el("copyStatus").textContent = "";
+  el("manualCommand").hidden = true;
   result = r;
   el("results").hidden = false;
   const ids = (order) =>
@@ -152,6 +154,28 @@ function display(r) {
   ].join("  ·  ");
   redraw();
 }
+
+function terminalCommand(run) {
+  // PowerShell also treats typographic single quotes as quote delimiters.
+  const file = run.file.replace(/['\u2018-\u201b]/g, ch => "'" + ch);
+  const args = [run.seed, run.population, run.generations, run.crossover,
+    run.mutation, run.tournament, run.elites];
+  return '& "$jdk\\java" -cp out planner.app.Main ' + "'examples/" + file + "' " + args.join(" ");
+}
+
+el("copyCommand").addEventListener("click", async () => {
+  const command = terminalCommand(result);
+  try {
+    await navigator.clipboard.writeText(command);
+    el("copyStatus").textContent = "Copied for PowerShell.";
+  } catch {
+    const field = el("manualCommand");
+    field.value = command;
+    field.hidden = false;
+    field.select();
+    el("copyStatus").textContent = "Press Ctrl+C to copy the selected command.";
+  }
+});
 
 const parameters = [
   ["population", "Population size", 2, 500, 1, 100],
