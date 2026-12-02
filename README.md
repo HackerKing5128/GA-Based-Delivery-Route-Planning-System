@@ -65,7 +65,15 @@ $jdk = 'C:\Program Files\Java\jdk-22\bin'
 | three-clusters.txt | 30 | Three groups, with the input order alternating between groups |
 | scattered-stops.txt | 50 | Scattered points across a wider coordinate range |
 
-To add another scenario, place a UTF-8 `.txt` file in `examples` and reload the page. The server counts deliveries from the file. The browser and console share the file reader, cost calculation, optimizer and metrics through `RouteRun.execute`. The browser draws the result returned by Java. With the same seed and default settings, the route, costs and convergence history are reproducible. Elapsed time varies with each execution.
+To add another scenario, place a UTF-8 `.txt` file in `examples` and reload the page. The server counts deliveries from the file. The browser and console share the file reader, cost calculation, optimizer and metrics through `RouteRun.execute`. The browser draws the result returned by Java. With the same seed and GA settings, the route, costs and convergence history are reproducible. Elapsed time varies with each execution.
+
+### Vary one parameter during the presentation
+
+Choose the 50-stop scattered scenario and keep seed 42. Set generations to 0 and run once to see the best initial shuffle. Change only generations to 25 and then 500 to show how much further the same search progresses. The chart and settings below it describe the last completed run. Click **Defaults** to restore the six GA parameters while keeping the file and seed.
+
+Each slider also accepts a typed value in the box beside its label. Crossover and mutation are probabilities from 0 to 1. Tournament size cannot exceed the population, and elite count must be smaller than the population. For interactive use the browser supports populations of 2–500 and generation limits of 0–2000. These display limits apply to the demo server. The console retains its original settings range.
+
+With the server running, add `-CustomSettings` to the comparison script to check all delivery files with population 35, 25 generations, crossover 0.75, mutation 0.25, tournament size 4 and one elite.
 
 ### Console input and settings
 
