@@ -37,6 +37,38 @@ The last command reads the warehouse and ten deliveries. With seed 42 the input-
 
 ## Try your own locations or settings
 
+### Run the offline browser demo
+
+After compiling from the repository root with the commands above, start the local Java server in PowerShell.
+
+```powershell
+& "$jdk\java" -cp out planner.demo.DemoServer 8181
+```
+
+Open [the local demo](http://127.0.0.1:8181/) on the same computer. Keep the server terminal open and press Ctrl+C there to stop it. If the port is busy, supply another port and open the corresponding address. The JDK serves the page and runs the same optimizer as the console. All page assets are included in the checkout.
+
+For the presentation, choose **first-ten.txt**, keep seed **42**, and click **Run optimization**. Expand **Visiting order** under either plot to see the complete route. On larger datasets the plots omit individual labels to keep line crossings visible. The chart shows the best distance seen through each generation.
+
+In a second PowerShell window at the repository root, compare the terminal result or run the automated comparison across all files.
+
+```powershell
+$jdk = 'C:\Program Files\Java\jdk-22\bin'
+& "$jdk\java" -cp out planner.app.Main examples/first-ten.txt 42
+.\test\Compare-Demo.ps1 -Java "$jdk\java"
+```
+
+| Delivery file | Stops | Layout |
+| --- | ---: | --- |
+| warehouse-ring.txt | 8 | Ring around a central warehouse |
+| first-ten.txt | 10 | First ten deliveries from the original milestone fixture |
+| deliveries.txt | 20 | Full original fixture |
+| three-clusters.txt | 30 | Three groups, with the input order alternating between groups |
+| scattered-stops.txt | 50 | Scattered points across a wider coordinate range |
+
+To add another scenario, place a UTF-8 `.txt` file in `examples` and reload the page. The server counts deliveries from the file. The browser and console share the file reader, cost calculation, optimizer and metrics through `RouteRun.execute`. The browser draws the result returned by Java. With the same seed and default settings, the route, costs and convergence history are reproducible. Elapsed time varies with each execution.
+
+### Console input and settings
+
 Use a UTF-8 file with one space-separated `ID X Y` per line. Put the warehouse first, followed by at least one delivery. IDs must be unique and coordinates finite. Blank lines are skipped. Distances are in coordinate units.
 
 ```powershell
