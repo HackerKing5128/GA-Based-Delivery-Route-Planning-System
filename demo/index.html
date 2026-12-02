@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Delivery route planner</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap brand"><span class="mark" aria-hidden="true">⌁</span> Delivery route planner</div></header>
+<main class="wrap">
+  <h1>Route comparison</h1>
+  <form id="controls">
+    <label>Delivery file<select id="file" required></select></label>
+    <label>Random seed<input id="seed" value="42" required pattern="(\+|-)?[0-9]+" autocomplete="off"></label>
+    <button id="run" disabled>Run optimization</button>
+  </form>
+  <p id="status" role="status">Loading delivery files…</p>
+  <section id="results" hidden>
+    <div class="maps">
+      <article><div class="cardhead"><h2>Input order</h2><strong id="initial"></strong></div>
+        <canvas id="inputMap" aria-label="Original delivery route"></canvas>
+        <details><summary>Visiting order</summary><p id="inputOrder"></p></details>
+      </article>
+      <article class="optimized"><div class="cardhead"><h2>Optimized order</h2><strong id="distance"></strong></div>
+        <canvas id="bestMap" aria-label="Best route found by the Java engine"></canvas>
+        <details><summary>Visiting order</summary><p id="bestOrder"></p></details>
+      </article>
+    </div>
+    <div class="legend"><b>◆</b> Warehouse <b>●</b> Delivery</div>
+    <section class="chart"><div class="cardhead"><h2>Convergence</h2><strong id="saving"></strong></div>
+      <p id="chartSummary"></p><canvas id="history" aria-label="Best distance by generation"></canvas>
+      <p class="axis">Generation</p>
+    </section>
+    <p id="settings"></p>
+  </section>
+</main>
+</body>
+</html>

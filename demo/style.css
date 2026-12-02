@@ -1,0 +1,38 @@
+* { box-sizing: border-box; }
+:root { color-scheme: light; font-family: "Segoe UI", Arial, sans-serif; color: #192c35; background: #f3f6f6; }
+body { margin: 0; }
+.wrap { width: min(1140px, 94%); margin: auto; }
+header { background: #183941; color: white; }
+.brand { display: flex; align-items: center; gap: .7rem; min-height: 56px; font-weight: 650; }
+.mark { display: grid; place-items: center; background: #b6f1cc; color: #153f37; width: 28px; height: 28px; border-radius: 7px; font-size: 1.5rem; }
+main { padding: 26px 0 38px; }
+h1 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.055em; margin: 0 0 20px; }
+h2 { font-size: 1.18rem; margin: 0; letter-spacing: -.025em; }
+form { display: flex; align-items: end; gap: 14px; flex-wrap: wrap; }
+label { display: grid; gap: 5px; font-size: .9rem; font-weight: 600; }
+input, select, button { border: 1px solid #aebfc3; border-radius: 7px; padding: 9px 12px; min-height: 42px; font: inherit; color: inherit; background: white; }
+select { min-width: 210px; }
+input { width: 125px; }
+button { background: #175c49; color: white; border-color: #175c49; font-weight: 650; cursor: pointer; }
+button:hover { background: #104635; }
+button:disabled { opacity: .65; cursor: wait; }
+:focus-visible { outline: 3px solid #477dd1; outline-offset: 2px; }
+#status, #settings, #chartSummary, .legend, .axis { color: #425b63; font-size: .9rem; }
+#status { margin: 17px 0; }
+.maps { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+article, .chart { min-width: 0; border: 1px solid #c8d5d6; border-radius: 12px; background: white; overflow: hidden; }
+.cardhead { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding: 16px 18px; flex-wrap: wrap; }
+.cardhead strong { font-variant-numeric: tabular-nums; color: #435d79; }
+.optimized strong, #saving { color: #14654e; }
+canvas { display: block; width: 100%; }
+.maps canvas { height: clamp(230px, 24vw, 320px); background: #f9fbfb; }
+details { padding: 12px 18px; border-top: 1px solid #dde6e6; font-size: .91rem; }
+summary { cursor: pointer; }
+details p { line-height: 1.7; overflow-wrap: anywhere; }
+.legend { text-align: right; margin: 8px 2px 15px; }
+.legend b { margin-left: 12px; }
+.chart .cardhead { padding-bottom: 0; }
+#chartSummary { margin: 6px 18px; }
+#history { height: 140px; }
+.axis { text-align: center; margin: 0 0 9px; }
+@media (max-width: 710px) { .maps { grid-template-columns: 1fr; } main { padding-top: 18px; } }
