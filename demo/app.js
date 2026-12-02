@@ -180,7 +180,7 @@ el("copyCommand").addEventListener("click", async () => {
 const parameters = [
   ["population", "Population size", 2, 500, 1, 100],
   ["generations", "Generations", 0, 2000, 1, 500],
-  ["crossover", "Crossover probability", 0, 1, 0.01, 0.90],
+  ["crossover", "Crossover probability", 0, 1, 0.01, 0.9],
   ["mutation", "Mutation probability", 0, 1, 0.01, 0.05],
   ["tournament", "Tournament size", 1, 100, 1, 3],
   ["elites", "Elite count", 0, 99, 1, 2],
@@ -193,12 +193,32 @@ function createParameter([key, title, min, max, step, initial]) {
   label.htmlFor = key;
   label.textContent = title;
   const number = document.createElement("input");
-  Object.assign(number, {type: "number", id: key, name: key, min, max, step, value: initial, required: true});
+  Object.assign(number, {
+    type: "number",
+    id: key,
+    name: key,
+    min,
+    max,
+    step,
+    value: initial,
+    required: true,
+  });
   const slider = document.createElement("input");
-  Object.assign(slider, {type: "range", id: key + "Range", min, max, step, value: initial});
+  Object.assign(slider, {
+    type: "range",
+    id: key + "Range",
+    min,
+    max,
+    step,
+    value: initial,
+  });
   slider.setAttribute("aria-label", title + " slider");
-  slider.addEventListener("input", () => { number.value = slider.value; });
-  number.addEventListener("input", () => { if (number.validity.valid) slider.value = number.value; });
+  slider.addEventListener("input", () => {
+    number.value = slider.value;
+  });
+  number.addEventListener("input", () => {
+    if (number.validity.valid) slider.value = number.value;
+  });
   row.append(label, number, slider);
   el("parameters").append(row);
 }
@@ -213,7 +233,8 @@ function updateLimits() {
 
 function pending() {
   updateLimits();
-  el("status").textContent = "Settings changed · Run optimization to update the plots.";
+  el("status").textContent =
+    "Settings changed · Run optimization to update the plots.";
 }
 
 async function run() {
@@ -236,7 +257,10 @@ el("defaults").addEventListener("click", () => {
   for (const [key] of parameters) el(key + "Range").value = el(key).value;
   pending();
 });
-el("controls").addEventListener("submit", event => { event.preventDefault(); run(); });
+el("controls").addEventListener("submit", (event) => {
+  event.preventDefault();
+  run();
+});
 el("controls").addEventListener("input", pending);
 window.addEventListener("resize", redraw);
 

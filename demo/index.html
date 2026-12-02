@@ -10,59 +10,70 @@
 </head>
 
 <body>
-  <header><div class="wrap brand"><span class="mark" aria-hidden="true">⌁</span> Delivery route planner <span class="lab">GA simulation</span></div></header>
+  <header>
+    <div class="wrap brand"><span class="mark" aria-hidden="true">⌁</span> Delivery route planner <span class="lab">GA
+        simulation</span></div>
+  </header>
   <main class="wrap">
-    <div class="title"><h1>Route comparison</h1><span class="legend">◆ Warehouse &nbsp; ● Delivery</span></div>
+    <div class="title">
+      <h1>Route comparison</h1><span class="legend">◆ Warehouse &nbsp; ● Delivery</span>
+    </div>
     <div class="workspace">
-    <aside><form id="controls">
-      <fieldset id="panel">
-      <legend>Run configuration</legend>
-      <label>Delivery file<select id="file" name="file" required></select></label>
-      <label>Random seed<input id="seed" name="seed" value="42" required pattern="(\+|-)?[0-9]+" autocomplete="off"></label>
-      <div class="param-head"><h2>Genetic parameters</h2><button id="defaults" type="button">Defaults</button></div>
-      <div id="parameters"></div>
-      <button id="run" disabled>Run optimization</button>
-      </fieldset>
-    </form></aside>
-    <section class="analysis">
-    <p id="status" role="status">Loading delivery files…</p>
-    <section id="results" hidden>
-      <div class="maps">
-        <article>
-          <div class="cardhead">
-            <h2>Input order</h2><strong id="initial"></strong>
+      <aside>
+        <form id="controls">
+          <fieldset id="panel">
+            <legend>Run configuration</legend>
+            <label>Delivery file<select id="file" name="file" required></select></label>
+            <label>Random seed<input id="seed" name="seed" value="42" required pattern="(\+|-)?[0-9]+"
+                autocomplete="off"></label>
+            <div class="param-head">
+              <h2>Genetic parameters</h2><button id="defaults" type="button">Defaults</button>
+            </div>
+            <div id="parameters"></div>
+            <button id="run" disabled>Run optimization</button>
+          </fieldset>
+        </form>
+      </aside>
+      <section class="analysis">
+        <p id="status" role="status">Loading delivery files…</p>
+        <section id="results" hidden>
+          <div class="maps">
+            <article>
+              <div class="cardhead">
+                <h2>Input order</h2><strong id="initial"></strong>
+              </div>
+              <canvas id="inputMap" aria-label="Original delivery route"></canvas>
+              <details>
+                <summary>Visiting order</summary>
+                <p id="inputOrder"></p>
+              </details>
+            </article>
+            <article class="optimized">
+              <div class="cardhead">
+                <h2>Optimized order</h2><strong id="distance"></strong>
+              </div>
+              <canvas id="bestMap" aria-label="Best route found by the Java engine"></canvas>
+              <details>
+                <summary>Visiting order</summary>
+                <p id="bestOrder"></p>
+              </details>
+            </article>
           </div>
-          <canvas id="inputMap" aria-label="Original delivery route"></canvas>
-          <details>
-            <summary>Visiting order</summary>
-            <p id="inputOrder"></p>
-          </details>
-        </article>
-        <article class="optimized">
-          <div class="cardhead">
-            <h2>Optimized order</h2><strong id="distance"></strong>
-          </div>
-          <canvas id="bestMap" aria-label="Best route found by the Java engine"></canvas>
-          <details>
-            <summary>Visiting order</summary>
-            <p id="bestOrder"></p>
-          </details>
-        </article>
-      </div>
 
-      <section class="chart">
-        <div class="cardhead">
-          <h2>Convergence</h2><strong id="saving"></strong>
-        </div>
-        <p id="chartSummary"></p><canvas id="history" aria-label="Best distance by generation"></canvas>
-        <p class="axis">Generation</p>
+          <section class="chart">
+            <div class="cardhead">
+              <h2>Convergence</h2><strong id="saving"></strong>
+            </div>
+            <p id="chartSummary"></p><canvas id="history" aria-label="Best distance by generation"></canvas>
+            <p class="axis">Generation</p>
+          </section>
+          <p id="settings"></p>
+          <button type="button" id="copyCommand">Copy terminal command</button>
+          <span id="copyStatus" role="status"></span>
+          <input hidden readonly id="manualCommand" aria-label="PowerShell command for this run">
+        </section>
       </section>
-      <p id="settings"></p>
-      <button type="button" id="copyCommand">Copy terminal command</button>
-      <span id="copyStatus" role="status"></span>
-      <input hidden readonly id="manualCommand" aria-label="PowerShell command for this run">
-    </section>
-    </section></div>
+    </div>
   </main>
 </body>
 
