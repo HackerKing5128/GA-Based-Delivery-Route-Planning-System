@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
 public final class DemoServer {
     private static final Path EXAMPLES = Path.of("examples");
     private static final Path WEB = Path.of("demo");
-    private static final Settings SETTINGS = Settings.DEFAULT;
+    private static final Settings DEFAULTS = Settings.DEFAULT;
 
     public static void main(String[] args) throws IOException {
         int port = args.length == 0 ? 8080 : Integer.parseInt(args[0]);
@@ -73,8 +73,18 @@ public final class DemoServer {
         String file = query.get("file");
         if (file == null || !exampleNames().contains(file)) throw new IllegalArgumentException("Choose an example file.");
         long seed = Long.parseLong(query.getOrDefault("seed", "42"));
+        Settings settings = new Settings(
+                Integer.parseInt(query.getOrDefault("population", String.valueOf(DEFAULTS.population()))),
+                Integer.parseInt(query.getOrDefault("generations", String.valueOf(DEFAULTS.generations()))),
+                Double.parseDouble(query.getOrDefault("crossover", String.valueOf(DEFAULTS.crossover()))),
+                Double.parseDouble(query.getOrDefault("mutation", String.valueOf(DEFAULTS.mutation()))),
+                Integer.parseInt(query.getOrDefault("tournament", String.valueOf(DEFAULTS.tournament()))),
+                Integer.parseInt(query.getOrDefault("elites", String.valueOf(DEFAULTS.elites()))));
+        if (settings.population() > 500 || settings.generations() > 2000) {
+            throw new IllegalArgumentException("The demo supports up to 500 candidates and 2000 generations.");
+        }
         try (var reader = Files.newBufferedReader(EXAMPLES.resolve(file))) {
-            RouteRun report = RouteRun.execute(reader, SETTINGS, seed);
+            RouteRun report = RouteRun.execute(reader, settings, seed);
             var points = report.locations().stream()
                     .map(p -> "[" + quote(p.id()) + "," + p.x() + "," + p.y() + "]")
                     .collect(Collectors.joining(",", "[", "]"));
@@ -84,8 +94,8 @@ public final class DemoServer {
                      "population":%d,"generations":%d,"crossover":%s,"mutation":%s,"tournament":%d,"elites":%d}
                     """.formatted(quote(file), quote(Long.toString(seed)), points, report.baseline(), report.best().order(),
                     report.initial(), report.best().distance(), report.improvement(), report.valid(), report.millis(),
-                    report.best().bestByGeneration(), SETTINGS.population(), SETTINGS.generations(), SETTINGS.crossover(),
-                    SETTINGS.mutation(), SETTINGS.tournament(), SETTINGS.elites());
+                    report.best().bestByGeneration(), settings.population(), settings.generations(), settings.crossover(),
+                    settings.mutation(), settings.tournament(), settings.elites());
             send(exchange, 200, "application/json", json);
         }
     }
